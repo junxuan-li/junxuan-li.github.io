@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Junxuan Li - Research Scientist</title>
+  <meta name="description" content="Junxuan Li — Research Scientist at Codec Avatars Lab, Meta. Research on 3D foundation models, generative 3D vision, photorealistic digital avatars, and neural rendering.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Junxuan Li — Research Scientist at Codec Avatars Lab, Meta">
+  <meta property="og:description" content="Building photorealistic digital humans: 3D foundation models, generative 3D vision, relighting, and neural rendering.">
+  <meta property="og:url" content="https://junxuan-li.github.io/">
+  <meta property="og:image" content="https://junxuan-li.github.io/images/avatar.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b08d57'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23ffffff'%3EJL%3C/text%3E%3C/svg%3E">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --accent: #b08d57;
+      --accent-light: #f5f0e8;
+      --accent-dark: #8a6d3b;
+      --text: #2d2d2d;
+      --text-secondary: #6b6b6b;
+      --bg: #ffffff;
+      --bg-subtle: #faf9f7;
+      --bg-card: #f7f5f2;
+      --border: #e8e4de;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: var(--accent-dark); }
+
+    /* ── Top Navbar ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .navbar .site-name {
+      font-family: 'Playfair Display', 'Georgia', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .navbar nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .navbar nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: all 0.2s;
+      position: relative;
+      white-space: nowrap;
+    }
+    .navbar nav a:hover,
+    .navbar nav a.active {
+      color: var(--text);
+    }
+    .navbar nav a.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    /* ── Page Container ── */
+    .page-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 48px 80px;
+    }
+
+    /* ── Two-Column Layout ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* ── Left Column (Profile) ── */
+    .profile {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .avatar-frame {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile h1 {
+      font-family: 'Playfair Display', 'Georgia', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .profile .role {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .profile .org {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .social-links a {
+      width: 36px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .social-links a:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .social-links svg {
+      width: 16px; height: 16px;
+      fill: currentColor;
+    }
+
+    .research-interests {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .research-interests h3 {
+      font-family: 'Playfair Display', 'Georgia', serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .interest-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .interest-tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* ── Right Column (Content) ── */
+    .content { min-width: 0; }
+
+    section {
+      margin-bottom: 48px;
+      scroll-margin-top: 80px;
+    }
+
+    section h2 {
+      font-family: 'Playfair Display', 'Georgia', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+
+    /* ── About ── */
+    .about-text p {
+      max-width: 660px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .about-text p + p { margin-top: 14px; }
+
+    /* ── News ── */
+    .news-list { list-style: none; }
+    .news-list li {
+      padding: 10px 0 10px 18px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .news-list li:last-child { border-bottom: none; }
+    .news-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .news-list li.news-extra { display: none; }
+    .news-list.expanded li.news-extra { display: list-item; }
+
+    .news-year {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-light);
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+    .news-new {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    .news-toggle {
+      margin-top: 12px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .news-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      background: var(--accent-light);
+    }
+
+    /* ── Experience ── */
+    .exp-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .exp-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .exp-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .exp-logo {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .exp-body h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .exp-body .exp-company {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .exp-body .exp-meta {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* ── Publications ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 { margin-bottom: 0; }
+
+    .pub-filter {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .pub-filter button {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pub-filter button:hover { color: var(--text); }
+    .pub-filter button.active {
+      background: var(--bg);
+      color: var(--accent-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pub {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .pub:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .pub.filtered-out { display: none; }
+
+    .pub.highlight {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-light) 0%, #faf8f4 100%);
+      box-shadow: var(--shadow-sm);
+    }
+    .pub.highlight:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pub-inner {
+      display: flex;
+      gap: 24px;
+    }
+
+    .pub-img {
+      flex-shrink: 0;
+      width: 240px;
+      display: flex;
+      align-items: flex-start;
+    }
+    .pub-img img,
+    .pub-img video {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .pub-body { flex: 1; min-width: 0; }
+
+    .pub-body h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .pub-body .authors {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      line-height: 1.55;
+    }
+    .pub-body .authors strong { color: var(--accent-dark); font-weight: 600; }
+
+    .pub-body .venue {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .oral {
+      display: inline-block;
+      background: #fef2f2;
+      color: #dc2626;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .pub-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .pub-links a {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      color: var(--accent);
+      transition: all 0.2s;
+    }
+    .pub-links a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .pub-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── Service & Honors ── */
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+    .service-row {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 12px;
+      padding: 9px 0;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .service-row:first-child { padding-top: 0; }
+    .service-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .service-label {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .service-value {
+      color: var(--text-secondary);
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 48px 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .navbar { padding: 0 20px; }
+      .navbar .site-name { font-size: 18px; }
+      .navbar nav a { padding: 6px 9px; font-size: 13px; }
+      .navbar nav a.active::after { left: 9px; right: 9px; }
+
+      .page-container { padding: 32px 20px 64px; }
+
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .profile {
+        position: relative;
+        top: 0;
+      }
+
+      .avatar-frame { width: 180px; height: 180px; }
+
+      .pub-inner { flex-direction: column; }
+      .pub-img { width: 100%; max-width: 360px; }
+
+      .service-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .footer { padding: 0 20px 32px; }
+    }
+
+    @media (max-width: 560px) {
+      .navbar { padding: 0 12px; gap: 6px; }
+      .navbar .site-name { font-size: 16px; }
+      .navbar nav { gap: 0; }
+      .navbar nav a { padding: 6px 6px; font-size: 12px; }
+      .navbar nav a.active::after { left: 6px; right: 6px; }
+      .page-container { padding: 24px 16px 64px; }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ════════════════ NAVBAR ════════════════ -->
+<header class="navbar">
+  <a href="#" class="site-name">Junxuan Li</a>
+  <nav>
+    <a href="#about" class="active">About</a>
+    <a href="#news">News</a>
+    <a href="#experience">Experience</a>
+    <a href="#publications">Publications</a>
+    <a href="#service">Service</a>
+  </nav>
+</header>
+
+<!-- ════════════════ PAGE CONTAINER ════════════════ -->
+<div class="page-container">
+  <div class="two-col">
+
+    <!-- ── Left: Profile ── -->
+    <aside class="profile">
+      <div class="avatar-frame">
+        <img src="images/avatar.jpg" alt="Junxuan Li">
+      </div>
+      <h1>Junxuan Li</h1>
+      <div class="role">Research Scientist</div>
+      <div class="org">Codec Avatars Lab, Meta</div>
+
+      <div class="social-links">
+        <a href="mailto:junxuanli@meta.com" title="Email">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+        <a href="https://twitter.com/JunxuanL" title="Twitter" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.88-2.38 8.59 8.59 0 01-2.72 1.04 4.28 4.28 0 00-7.32 3.91A12.16 12.16 0 013.16 4.86a4.28 4.28 0 001.33 5.71 4.24 4.24 0 01-1.94-.54v.05a4.28 4.28 0 003.43 4.19 4.27 4.27 0 01-1.93.07 4.29 4.29 0 004 2.98A8.59 8.59 0 012 19.54a12.13 12.13 0 006.56 1.92c7.88 0 12.2-6.53 12.2-12.2 0-.19 0-.37-.01-.56A8.72 8.72 0 0024 5.06a8.57 8.57 0 01-2.54.7z"/></svg>
+        </a>
+        <a href="https://github.com/junxuan-li" title="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <a href="https://scholar.google.com/citations?user=b2_zvDMAAAAJ&hl=en" title="Google Scholar" target="_blank" rel="noopener">
+          <svg viewBox="0 0 512 512"><path d="M256 411.12L0 202.667 256 0l256 202.667z"/><path d="M256 411.12l-191.996-152.45V512L256 411.12z" fill-opacity=".6"/><path d="M256 411.12L447.996 258.67V512L256 411.12z" fill-opacity=".6"/><circle cx="256" cy="362" r="96"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/junxuan-li-335421a6/" title="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+      </div>
+
+      <div class="research-interests">
+        <h3>Research Interests</h3>
+        <div class="interest-tags">
+          <span class="interest-tag">3D Foundation Models</span>
+          <span class="interest-tag">Generative 3D Vision</span>
+          <span class="interest-tag">Photorealistic Avatars</span>
+          <span class="interest-tag">Neural Rendering &amp; Relighting</span>
+          <span class="interest-tag">Spatial AI</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Right: Content ── -->
+    <div class="content">
+
+      <!-- About -->
+      <section id="about">
+        <h2>About</h2>
+        <div class="about-text">
+          <p>
+            I'm a Research Scientist at <a href="https://about.meta.com/realitylabs/codecavatars/" target="_blank" rel="noopener">Codec Avatars Lab, Meta</a>, building photorealistic digital humans &mdash; from foundational avatar models to relighting, hair, faces, hands, and full-body articulation. My goal is to let anyone create a lifelike digital twin from a casual phone capture.
+          </p>
+          <p>
+            I received my Ph.D. from the <a href="https://en.wikipedia.org/wiki/Australian_National_University" target="_blank" rel="noopener">Australian National University</a> (advised by <a href="https://users.cecs.anu.edu.au/~hongdong/" target="_blank" rel="noopener">Hongdong Li</a> and <a href="https://www.microsoft.com/en-us/research/people/yamatsushita/" target="_blank" rel="noopener">Yasuyuki Matsushita</a>) and my B.Eng. from <a href="https://en.wikipedia.org/wiki/Shanghai_Jiao_Tong_University" target="_blank" rel="noopener">Shanghai Jiao Tong University</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- News -->
+      <section id="news">
+        <h2>News</h2>
+        <ul class="news-list" id="news-list">
+          <li><span class="news-new">NEW</span><span class="news-year">2026</span> Serving as an <strong>Area Chair</strong> for <strong>ICCV 2027</strong>.</li>
+          <li><span class="news-year">2026</span> Two papers accepted at <strong>ECCV 2026</strong> &mdash; <a href="https://onethousandwu.com/GenLCA-Page/" target="_blank" rel="noopener">GenLCA</a> and <a href="https://penghtyx.github.io/LUNA/" target="_blank" rel="noopener">LUNA</a>!</li>
+          <li><span class="news-year">2026</span> Recognized as an <strong>Outstanding Reviewer</strong> at <strong>CVPR 2026</strong>!</li>
+          <li><span class="news-year">2026</span> One paper accepted at <strong>CVPR 2026</strong> &mdash; <a href="https://junxuan-li.github.io/lca/" target="_blank" rel="noopener">LCA</a>!</li>
+          <li><span class="news-year">2025</span> One paper accepted at <strong>ICCV 2025</strong> as <span class="oral">Oral Presentation</span> &mdash; <a href="https://bjkim95.github.io/haircup/" target="_blank" rel="noopener">HairCUP</a>!</li>
+          <li><span class="news-year">2025</span> Recognized as an <strong>Outstanding Reviewer</strong> at <strong>ICCV 2025</strong>!</li>
+          <li class="news-extra"><span class="news-year">2025</span> Two papers accepted at <strong>SIGGRAPH 2025</strong>!</li>
+          <li class="news-extra"><span class="news-year">2025</span> Three papers accepted at <strong>CVPR 2025</strong> &mdash; <a href="https://moygcc.github.io/vid2avatar-pro/" target="_blank" rel="noopener">Vid2Avatar-Pro</a>, FRESA, and LUCAS!</li>
+          <li class="news-extra"><span class="news-year">2024</span> One paper accepted at <strong>SIGGRAPH Asia 2024</strong> &mdash; <a href="https://junxuan-li.github.io/urgca-website/" target="_blank" rel="noopener">URAvatar</a>!</li>
+          <li class="news-extra"><span class="news-year">2024</span> One paper accepted at <strong>CVPR 2024</strong> as <span class="oral">Oral Presentation</span> &mdash; <a href="https://shunsukesaito.github.io/rgca/" target="_blank" rel="noopener">RGCA</a>!</li>
+          <li class="news-extra"><span class="news-year">2023</span> Two papers accepted at <strong>CVPR 2023</strong>!</li>
+        </ul>
+        <button type="button" class="news-toggle" id="news-toggle" aria-expanded="false">Show older news</button>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="exp-list">
+          <div class="exp-card">
+            <img class="exp-logo" src="images/logo-meta.jpg" alt="Meta">
+            <div class="exp-body">
+              <h3>Research Scientist</h3>
+              <div class="exp-company">Codec Avatars Lab, Meta</div>
+              <div class="exp-meta">Pittsburgh, United States &middot; Jul 2023 &ndash; Present</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Publications -->
+      <section id="publications">
+        <div class="section-header">
+          <h2>Publications</h2>
+          <div class="pub-filter" role="tablist" aria-label="Filter publications">
+            <button type="button" class="active" data-filter="all" role="tab" aria-selected="true">All (20)</button>
+            <button type="button" data-filter="selected" role="tab" aria-selected="false">Selected (6)</button>
+          </div>
+        </div>
+
+        <!-- GenLCA -->
+        <div class="pub highlight">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/genlca.mp4" poster="images/genlca-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>GenLCA: 3D Diffusion for Full-Body Avatars from In-the-Wild Videos</h3>
+              <div class="authors">Yiqian Wu, Rawal Khirodkar, Egor Zakharov, Timur Bagautdinov, Lei Xiao, Zhaoen Su, Shunsuke Saito, Xiaogang Jin, <strong>Junxuan Li</strong></div>
+              <div class="venue">ECCV 2026</div>
+              <div class="pub-links">
+                <a href="https://onethousandwu.com/GenLCA-Page/" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://youtu.be/m02RMzXold4" target="_blank" rel="noopener">Video</a>
+                <a href="https://arxiv.org/abs/2604.07273" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">A generative approach for creating photorealistic full-body avatars from text and image inputs by training a full-body 3D diffusion model on millions of real-world in-the-wild videos with visibility-aware diffusion training.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LUNA -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/luna.mp4" poster="images/luna-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>LUNA: Learning Universal 3D Human Animation Beyond Skinning</h3>
+              <div class="authors">Peng Li, Rawal Khirodkar, <strong>Junxuan Li</strong>, Yuan Dong, Chen Cao, Yuan Liu, Wenhan Luo, Yike Guo, Shunsuke Saito</div>
+              <div class="venue">ECCV 2026</div>
+              <div class="pub-links">
+                <a href="https://penghtyx.github.io/LUNA/" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2606.31981" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">An LBS-free universal neural animation model that maps diverse 2D controls &mdash; RGB videos, keypoints, and sketches &mdash; directly into 3D Gaussian avatar deformations without explicit body fitting.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LCA -->
+        <div class="pub highlight">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/lca.mp4" poster="images/lca-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>Large-scale Codec Avatars: The Unreasonable Effectiveness of Large-scale Avatar Pretraining</h3>
+              <div class="authors"><strong>Junxuan Li*</strong>, Rawal Khirodkar*, et al., Shunsuke Saito (* equal contribution)</div>
+              <div class="venue">CVPR 2026</div>
+              <div class="pub-links">
+                <a href="https://junxuan-li.github.io/lca/" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2604.02320" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">LCA is a high-fidelity, full-body 3D avatar model that generalizes to world-scale populations via large-scale pre/post-training, achieving precise expressions, finger-level articulation, and emergent relightability.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HairCUP -->
+        <div class="pub highlight">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/haircup.mp4" poster="images/haircup-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>HairCUP: Hair Compositional Universal Prior for 3D Gaussian Avatars</h3>
+              <div class="authors">Byungjun Kim, Shunsuke Saito, Giljoo Nam, Tomas Simon, Jason Saragih, Hanbyul Joo, <strong>Junxuan Li</strong></div>
+              <div class="venue">ICCV 2025 <span class="oral">Oral Presentation</span></div>
+              <div class="pub-links">
+                <a href="https://bjkim95.github.io/haircup/" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2507.19481" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">A universal prior model, HairCUP, explicitly disentangles hair and face components to enable flexible hairstyle swapping and the creation of high-fidelity 3D head avatars from only a few images.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RFGCA -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/rfgca.mp4" poster="images/rfgca-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>Relightable Full-body Gaussian Codec Avatars</h3>
+              <div class="authors">Shaofei Wang, Tomas Simon, Igor Santesteban, Timur Bagautdinov, <strong>Junxuan Li</strong>, Vasu Agrawal, Fabian Prada, Shoou-I Yu, Pace Nalbone, Matt Gramlich, Roman Lubachersky, Chenglei Wu, Javier Romero, Jason Saragih, Michael Zollhoefer, Andreas Geiger, Siyu Tang, Shunsuke Saito</div>
+              <div class="venue">ACM Transactions on Graphics (SIGGRAPH 2025)</div>
+              <div class="pub-links">
+                <a href="https://neuralbodies.github.io/RFGCA/" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2501.14726" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">The first drivable, full-body avatar that can be realistically relighted is introduced, employing a new method to manage complex lighting effects on an articulated body.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3DGH -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><img src="images/3dgh.png" alt="3DGH" loading="lazy"></div>
+            <div class="pub-body">
+              <h3>3DGH: 3D Head Generation with Composable Hair and Face</h3>
+              <div class="authors">Chengan He, <strong>Junxuan Li</strong>, Tobias Kirschstein, Artem Sevastopolsky, Shunsuke Saito, Qingyang Tan, Javier Romero, Chen Cao, Holly Rushmeier, Giljoo Nam</div>
+              <div class="venue">ACM Transactions on Graphics (SIGGRAPH 2025)</div>
+              <div class="pub-links">
+                <a href="https://c-he.github.io/3DGH/" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2506.20875" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">A novel generative model, 3DGH, creates a wide variety of 3D heads by freely composing different hair and face components.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vid2Avatar-Pro -->
+        <div class="pub highlight">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/vid2avatarpro.mp4" poster="images/vid2avatarpro-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>Vid2Avatar-Pro: Authentic Avatar from Videos in the Wild via Universal Prior</h3>
+              <div class="authors">Chen Guo*, <strong>Junxuan Li*</strong>, Yash Kant, Yaser Sheikh, Shunsuke Saito&dagger;, Chen Cao&dagger; (*&dagger; equal contribution)</div>
+              <div class="venue">CVPR 2025</div>
+              <div class="pub-links">
+                <a href="https://moygcc.github.io/vid2avatar-pro/" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://www.youtube.com/watch?v=rVte3Kddh20&amp;feature=youtu.be" target="_blank" rel="noopener">Video</a>
+                <a href="https://arxiv.org/abs/2503.01610" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">Authentic, animatable 3D avatars are generated from challenging videos captured "in the wild" by leveraging a universal prior model.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FRESA -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/fresa.mp4" poster="images/fresa-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>FRESA: Feedforward Reconstruction of Personalized Skinned Avatars from Few Images</h3>
+              <div class="authors">Rong Wang, Fabian Prada, Ziyan Wang, Zhongshi Jiang, Chengxiang Yin, <strong>Junxuan Li</strong>, Shunsuke Saito, Igor Santesteban, Javier Romero, Rohan Joshi, Hongdong Li, Jason Saragih, Yaser Sheikh</div>
+              <div class="venue">CVPR 2025</div>
+              <div class="pub-links">
+                <a href="https://rongakowang.github.io/fresa/fresa.html" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2503.19207" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">Personalized and animatable 3D avatars are reconstructed with a fast, feed-forward method from just a few images, removing the need for per-subject optimization.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LUCAS -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/lucas.mp4" poster="images/lucas-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>LUCAS: Layered Universal Codec Avatars</h3>
+              <div class="authors">Di Liu, Teng Deng, Giljoo Nam, Yu Rong, Stanislav Pidhorskyi, <strong>Junxuan Li</strong>, Jason Saragih, Dimitris N. Metaxas, Chen Cao</div>
+              <div class="venue">CVPR 2025</div>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2502.19739" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">High-fidelity, real-time 3D avatars efficient enough for mobile devices are created using a layered model that separates the hair and face.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- URAvatar -->
+        <div class="pub highlight">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/p1.mp4" poster="images/p1-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>URAvatar: Universal Relightable Gaussian Codec Avatars</h3>
+              <div class="authors"><strong>Junxuan Li</strong>, Chen Cao, Gabriel Schwartz, Rawal Khirodkar, Christian Richardt, Tomas Simon, Yaser Sheikh, and Shunsuke Saito</div>
+              <div class="venue">SIGGRAPH Asia 2024</div>
+              <div class="pub-links">
+                <a href="https://junxuan-li.github.io/urgca-website/" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2410.24223" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">We present URAvatar, a high-fidelity Universal prior for Relightable Avatars. You can create URAvatar (Your Avatar) from a phone scan.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RGCA -->
+        <div class="pub highlight">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/p2.mp4" poster="images/p2-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>Relightable Gaussian Codec Avatars</h3>
+              <div class="authors">Shunsuke Saito, Gabriel Schwartz, Tomas Simon, <strong>Junxuan Li</strong>, and Giljoo Nam</div>
+              <div class="venue">CVPR 2024 <span class="oral">Oral Presentation</span></div>
+              <div class="pub-links">
+                <a href="https://shunsukesaito.github.io/rgca/" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2312.03704" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">We build high-fidelity relightable &amp; animatable head avatars with 3D-consistent sub-millimeter details such as hair strands and pores on dynamic face sequences.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MEGANE -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/p3.mp4" poster="images/p3-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>MEGANE: Morphable Eyeglass and Avatar Network</h3>
+              <div class="authors"><strong>Junxuan Li</strong>, Shunsuke Saito, Tomas Simon, Stephen Lombardi, Hongdong Li, and Jason Saragih</div>
+              <div class="venue">CVPR 2023</div>
+              <div class="pub-links">
+                <a href="https://junxuan-li.github.io/megane/" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2302.04868" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">A 3D compositional morphable model of eyeglasses with a hybrid surface-volumetric representation, enabling geometry modification, lens insertion, frame deformation, and relightable rendering with realistic face-glasses shadow interactions.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WildLight -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/p4.mp4" poster="images/p4-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>In-the-wild Inverse Rendering with a Flashlight</h3>
+              <div class="authors">Ziang Cheng, <strong>Junxuan Li</strong>, Hongdong Li</div>
+              <div class="venue">CVPR 2023</div>
+              <div class="pub-links">
+                <a href="https://junxuan-li.github.io/wildlight-website/" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2303.14190" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">A practical in-the-wild inverse rendering method that recovers scene geometry and reflectance from smartphone images by exploiting the built-in flashlight as a minimally controlled light source.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCPS-NIR -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/p5-1.mp4" poster="images/p5-1-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>Self-calibrating Photometric Stereo by Neural Inverse Rendering</h3>
+              <div class="authors"><strong>Junxuan Li</strong>, and Hongdong Li</div>
+              <div class="venue">ECCV 2022</div>
+              <div class="pub-links">
+                <a href="https://github.com/junxuan-li/SCPS-NIR" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2207.07815" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">A self-supervised neural network for uncalibrated photometric stereo that jointly estimates surface shape and light sources without supervision.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Neural Reflectance PS -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><video src="images/p6-1.mp4" poster="images/p6-1-poster.jpg" preload="none" autoplay loop muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"></video></div>
+            <div class="pub-body">
+              <h3>Neural Reflectance for Shape Recovery with Shadow Handling</h3>
+              <div class="authors"><strong>Junxuan Li</strong>, and Hongdong Li</div>
+              <div class="venue">CVPR 2022 <span class="oral">Oral Presentation</span></div>
+              <div class="pub-links">
+                <a href="https://github.com/junxuan-li/Neural-Reflectance-PS" target="_blank" rel="noopener">Project Page</a>
+                <a href="https://arxiv.org/abs/2203.12909" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">Self-supervised shape and material estimation with explicit shadow prediction, achieving state-of-the-art surface normal accuracy an order of magnitude faster than prior methods.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Neural Plenoptic Sampling -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><img src="images/p7.png" alt="Neural Plenoptic Sampling" loading="lazy"></div>
+            <div class="pub-body">
+              <h3>Neural Plenoptic Sampling: Learning Light-field from Thousands of Imaginary Eyes</h3>
+              <div class="authors"><strong>Junxuan Li</strong>, Yujiao Shi, and Hongdong Li</div>
+              <div class="venue">ACCV 2022</div>
+              <div class="pub-links">
+                <a href="https://openaccess.thecvf.com/content/ACCV2022/papers/Li_Neural_Plenoptic_Sampling_Learning_Light-field_from_Thousands_of_Imaginary_Eyes_ACCV_2022_paper.pdf" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">A neural plenoptic function representation with proxy depth and color-blending, achieving higher PSNR and over 10x faster training/testing than prior methods.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 360 Panoramic -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><img src="images/p8.jpg" alt="360 Panoramic Stereo" loading="lazy"></div>
+            <div class="pub-body">
+              <h3>Lighting, Reflectance and Geometry Estimation from 360&deg; Panoramic Stereo</h3>
+              <div class="authors"><strong>Junxuan Li</strong>, Hongdong Li, and Yasuyuki Matsushita</div>
+              <div class="venue">CVPR 2021</div>
+              <div class="pub-links">
+                <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Li_Lighting_Reflectance_and_Geometry_Estimation_From_360deg_Panoramic_Stereo_CVPR_2021_paper.pdf" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/junxuan-li/LRG_360Panoramic" target="_blank" rel="noopener">Code</a>
+              </div>
+              <div class="pub-desc">Joint estimation of spatially-varying lighting, reflectance, and geometry from 360&deg; stereo images, enabling AR applications such as mirror-object insertion.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning to Minify -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><img src="images/p9-1.png" alt="Learning to Minify PS" loading="lazy"></div>
+            <div class="pub-body">
+              <h3>Learning to Minify Photometric Stereo</h3>
+              <div class="authors"><strong>Junxuan Li</strong>, Antonio Robles-Kelly, Shaodi You, and Yasuyuki Matsushita</div>
+              <div class="venue">CVPR 2019</div>
+              <div class="pub-links">
+                <a href="https://openaccess.thecvf.com/content_CVPR_2019/papers/Li_Learning_to_Minify_Photometric_Stereo_CVPR_2019_paper.pdf" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/junxuan-li/Learning-to-Minify-Photometric-Stereo" target="_blank" rel="noopener">Code</a>
+              </div>
+              <div class="pub-desc">Dramatically decrease the demands on photometric stereo by reducing the number of images at input. Automatically learns the critical and informative illuminations required.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frequency Domain NN -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><img src="images/p10.png" alt="Frequency Domain SR" loading="lazy"></div>
+            <div class="pub-body">
+              <h3>A Frequency Domain Neural Network for Fast Image Super-resolution</h3>
+              <div class="authors"><strong>Junxuan Li</strong>, Shaodi You, and Antonio Robles-Kelly</div>
+              <div class="venue">IJCNN 2018 <span class="oral">Oral Presentation</span></div>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/1712.03037" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/junxuan-li/A-frequency-domain-neural-network-for-fast-image-super-resolution" target="_blank" rel="noopener">Code</a>
+              </div>
+              <div class="pub-desc">A frequency domain neural network for image super-resolution that leverages the convolution theorem, achieving one to two orders of magnitude speedup over prior methods.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stereo SR -->
+        <div class="pub">
+          <div class="pub-inner">
+            <div class="pub-img"><img src="images/p11.png" alt="Stereo SR" loading="lazy"></div>
+            <div class="pub-body">
+              <h3>Stereo Super-resolution via a Deep Convolutional Network</h3>
+              <div class="authors"><strong>Junxuan Li</strong>, Shaodi You, and Antonio Robles-Kelly</div>
+              <div class="venue">DICTA 2017</div>
+              <div class="pub-links">
+                <a href="https://openresearch-repository.anu.edu.au/items/0e50c5de-fb60-4eb3-9a8a-2b5103be6953" target="_blank" rel="noopener">Paper</a>
+              </div>
+              <div class="pub-desc">A deep stereo super-resolution network that efficiently combines structural information across large regions via residual learning.</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Service & Honors -->
+      <section id="service">
+        <h2>Service &amp; Honors</h2>
+        <div class="service-card">
+          <div class="service-row">
+            <div class="service-label">Area Chair</div>
+            <div class="service-value">ICCV 2027</div>
+          </div>
+          <div class="service-row">
+            <div class="service-label">Outstanding Reviewer</div>
+            <div class="service-value">CVPR 2026, ICCV 2025, ECCV 2022</div>
+          </div>
+          <div class="service-row">
+            <div class="service-label">Conference Reviewer</div>
+            <div class="service-value">CVPR, ECCV, ICCV, ICLR, NeurIPS, ICML, 3DV, ICPR, IROS</div>
+          </div>
+          <div class="service-row">
+            <div class="service-label">Journal Reviewer</div>
+            <div class="service-value">TPAMI, IJCV, ACM SIGGRAPH, ACM TOMM, IEEE RA-L</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  &copy; 2026 Junxuan Li
+</footer>
+
+<script>
+  document.querySelectorAll('section h2, .pub, .exp-card, .service-card, .about-text, .news-list li').forEach(el => {
+    el.classList.add('reveal');
+  });
+
+  // Lazy-load videos on scroll
+  function loadVideo(video) {
+    if (video && video.dataset.src) {
+      video.src = video.dataset.src;
+      video.removeAttribute('data-src');
+      video.play().catch(() => {});
+    }
+  }
+
+  document.querySelectorAll('.pub-img video').forEach(video => {
+    video.dataset.src = video.getAttribute('src');
+    video.removeAttribute('src');
+    video.load();
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        loadVideo(entry.target.querySelector('video[data-src]'));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px 100px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // News expand/collapse
+  const newsList = document.getElementById('news-list');
+  const newsToggle = document.getElementById('news-toggle');
+  newsToggle.addEventListener('click', () => {
+    const expanded = newsList.classList.toggle('expanded');
+    newsToggle.setAttribute('aria-expanded', String(expanded));
+    newsToggle.textContent = expanded ? 'Show less' : 'Show older news';
+    if (expanded) {
+      newsList.querySelectorAll('.news-extra').forEach(li => li.classList.add('visible'));
+    }
+  });
+
+  // Publications All / Selected filter
+  const filterBtns = document.querySelectorAll('.pub-filter button');
+  const pubs = document.querySelectorAll('#publications .pub');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.filter;
+      filterBtns.forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', String(isActive));
+      });
+      pubs.forEach(pub => {
+        const hide = mode === 'selected' && !pub.classList.contains('highlight');
+        pub.classList.toggle('filtered-out', hide);
+        if (!hide) {
+          pub.classList.add('visible');
+          loadVideo(pub.querySelector('video[data-src]'));
+        }
+      });
+    });
+  });
+
+  // Active nav link highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.navbar nav a');
+
+  function updateActiveNav() {
+    let current = sections[0].getAttribute('id');
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    if (nearBottom) {
+      current = sections[sections.length - 1].getAttribute('id');
+    } else {
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 110) {
+          current = section.getAttribute('id');
+        }
+      });
+    }
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+</script>
+
+</body>
+</html>
